@@ -1,6 +1,6 @@
 [package]
 name = "ikigai-json"
-version = "0.5.1"
+version = "0.6.0"
 edition = "2021"
 rust-version = "1.87"
 license = "MIT OR Apache-2.0"
@@ -13,9 +13,8 @@ keywords = ["ikigai", "roc", "jq", "csv", "json"]
 categories = ["wasm", "parser-implementations"]
 
 [dependencies]
-# Core 0.4.0 (scope opacity, structured denials; the cascade).
-# The public API uses core types, so downstream callers must use core 0.4 too.
-ikigai-core = "0.4.0"
+# Core 0.5 cascade: 0.5.7 turns clean reuse on by default.
+ikigai-core = "0.5.7"
 # jaq: a jq implementation in Rust (MIT, Michael Faerber). 3.1 is the line whose parser
 # and compiler API (`load::parse`, `Loader::new(prelude)`, `Native::with_update`) the
 # sandbox rewrites programs through; its syntax tree is matched exhaustively, so a new
@@ -33,4 +32,4 @@ futures = "0.3"
 csv-core = "0.1"
 
 [dev-dependencies]
-ikigai-conformance = "0.15.0"
+ikigai-conformance = "0.16.0"

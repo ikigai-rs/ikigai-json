@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+
+- ikigai-json moved to ikigai-core 0.5.7 (ledger #4608). Public APIs now use core 0.5 types.
+
 ## 0.5.1
 
 - A program can no longer name the sandbox's internal definitions.
