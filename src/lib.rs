@@ -222,7 +222,7 @@ fn query_bytes() -> AsyncFnEndpoint {
             let input = read_json(inv, &src).await?;
             let outputs =
                 sandbox::run_with_clock(&program, &input, &sandbox::Limits::default(), &|| {
-                    inv.now()
+                    inv.operational_now()
                 })
                 .map_err(refusal)?;
             answer(outputs, media)

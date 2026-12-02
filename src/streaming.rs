@@ -103,7 +103,7 @@ impl Endpoint for Query {
 #[cfg(not(target_family = "wasm"))]
 fn jq_body(program: String, input: Bytes, limit: usize, _inv: &Invocation<'_>) -> Result<Body> {
     // The detached native worker retains its monotonic deadline: Invocation borrows
-    // the request and cannot outlive this call. Wasm evaluates below with inv.now().
+    // the request and cannot outlive this call. Wasm evaluates below with inv.operational_now().
     use futures::{channel::mpsc, SinkExt};
     let (mut sender, receiver) = mpsc::channel(0);
     // A zero-capacity channel admits one in-flight result. Dropping the consumer
@@ -156,8 +156,8 @@ fn jq_body(program: String, input: Bytes, limit: usize, inv: &Invocation<'_>) ->
         max_output_bytes: sandbox::MAX_OUTPUT_BYTES.min(limit),
         ..sandbox::Limits::default()
     };
-    let outputs =
-        sandbox::run_with_clock(&program, &input, &limits, &|| inv.now()).map_err(jq_refusal)?;
+    let outputs = sandbox::run_with_clock(&program, &input, &limits, &|| inv.operational_now())
+        .map_err(jq_refusal)?;
     let answer = crate::answer(outputs, NDJSON)?;
     if answer.bytes.len() > limit {
         return Err(over("the NDJSON output exceeds the byte budget"));

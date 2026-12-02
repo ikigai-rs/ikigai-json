@@ -143,6 +143,7 @@ fn src_is_read_under_the_callers_capability() {
 
 #[test]
 fn the_answer_is_golden_threaded_from_src() {
+    // Budget clock reads must not prevent a buffered query from being cached.
     let host = Host::new();
     let request = || host.request("urn:json:query", &[("src", PEOPLE_IRI), ("q", ".[0].name")]);
     assert_eq!(host.query(PEOPLE_IRI, ".[0].name").unwrap(), r#""Ada""#);
